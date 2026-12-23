@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- VITARA geometric mark: three balanced overlapping rings (culture, place, rhythm) -->
+    <!-- Top ring (Rhythm) centered at (54, 43.8), r=15.6 -->
+    <path
+        android:pathData="M54,28.2 A15.6,15.6 0 1,1 53.99,28.2 Z"
+        android:strokeWidth="3.6"
+        android:strokeColor="#F8F7F3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Bottom-left ring (Culture) centered at (45.2, 59.1), r=15.6 -->
+    <path
+        android:pathData="M45.2,43.5 A15.6,15.6 0 1,1 45.19,43.5 Z"
+        android:strokeWidth="3.6"
+        android:strokeColor="#F8F7F3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Bottom-right ring (Place) centered at (62.8, 59.1), r=15.6 -->
+    <path
+        android:pathData="M62.8,43.5 A15.6,15.6 0 1,1 62.79,43.5 Z"
+        android:strokeWidth="3.6"
+        android:strokeColor="#F8F7F3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Quiet center keystone dot grounding the intersection -->
+    <path
+        android:fillColor="#F8F7F3"
+        android:pathData="M54,52.2 A2.3,2.3 0 1,1 53.99,52.2 Z" />
+</vector>

@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">VITARA</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_nutrition">Nutrition</string>
+    <string name="nav_rhythm">Rhythm</string>
+    <string name="nav_advisor">Advisor</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="splash_tagline">Health plans built for you.</string>
+    <string name="cd_vitara_logo">VITARA brand emblem</string>
+
+    <!-- Setup Missing Secrets -->
+    <string name="setup_title">Connect your Supabase backend</string>
+    <string name="setup_subtitle">Add two public configuration values in the AI Studio Secrets panel, then rebuild the app. Never commit secrets or put a service-role key in this app.</string>
+    <string name="setup_url_label">SUPABASE_URL</string>
+    <string name="setup_key_label">SUPABASE_ANON_KEY</string>
+    <string name="setup_no_mock_note">VITARA never fabricates daily plans or mock API responses. Once both values are present, sign-in, onboarding, and live plan generation unlock automatically.</string>
+
+    <!-- Welcome & Auth -->
+    <string name="auth_brand_tagline">Adaptive daily rhythm</string>
+    <string name="auth_welcome_title">Daily plans shaped around your life, culture, and sky.</string>
+    <string name="auth_welcome_body">Meals, movement, hydration, glucose walks, and wind-down timed to your chronotype, local weather, and optional Ramadan fasting.</string>
+    <string name="auth_sign_in">Sign in</string>
+    <string name="auth_sign_up">Create account</string>
+    <string name="auth_email_label">Email address</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_submit_sign_in">Sign in to VITARA</string>
+    <string name="auth_submit_sign_up">Create VITARA account</string>
+    <string name="auth_confirm_email_notice">Account created. Check your inbox to confirm your email, then sign in.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Set up your profile</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_next">Continue</string>
+    <string name="onboarding_finish">Save &amp; build today’s plan</string>
+
+    <!-- Today -->
+    <string name="today_title">Today</string>
+    <string name="today_refresh">Refresh plan</string>
+    <string name="today_indoor_override_banner">Moved indoors because of weather</string>
+    <string name="today_offline_banner">Offline, showing last saved plan</string>
+    <string name="today_empty_title">No plan for today yet</string>
+    <string name="today_empty_body">Generate today’s schedule from your profile, local weather, and rhythm.</string>
+    <string name="today_generate_cta">Generate today’s plan</string>
+    <string name="today_tomorrow_cta">Preview tomorrow</string>
+    <string name="today_retry">Retry</string>
+    <string name="today_fix_in_settings">Fix in Settings</string>
+
+    <!-- Block Detail -->
+    <string name="detail_title">Schedule block</string>
+    <string name="detail_why_title">Why this block</string>
+    <string name="detail_food_portion_note">Meal portions are gentle suggestions, not a calorie prescription.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty_title">No saved plans yet</string>
+    <string name="history_empty_body">Your generated daily plans appear here as soon as you create your first plan.</string>
+    <string name="history_not_measured">Adherence not measured yet</string>
+    <string name="history_offline_banner">Offline, showing cached history</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_save_profile">Save profile</string>
+    <string name="settings_sign_out">Sign out</string>
+    <string name="settings_clear_cache">Clear local cache</string>
+    <string name="settings_dark_mode">Dark mode</string>
+    <string name="settings_disclaimer_title">Wellness context disclaimer</string>
+    <string name="settings_disclaimer_body">Meal portions are suggestions, not a calorie prescription. Metabolic context flags are optional context for schedule pacing, not a medical diagnosis or medical advice. Consult a qualified clinician for medical care.</string>
+</resources>

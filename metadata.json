@@ -1,0 +1,8 @@
+{
+  "name": "VITARA",
+  "description": "Adaptive daily health coaching around cultural food heritage, local climate, and natural body rhythm — with warm cream & deep forest green editorial design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

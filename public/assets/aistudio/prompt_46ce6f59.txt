@@ -1,0 +1,47 @@
+Rebuild this app as VITARA, my adaptive health coaching app. The current "Screenshot-to-Scene / Vitara Studio" workflow is the wrong product: remove the screenshot import, scene presets, palette extraction and the generic /scenes API. Keep the good engineering you already did (Kotlin + Jetpack Compose, MVVM with StateFlow, Room cache, DataStore, NetworkMonitor, Loading / Empty / Success / Offline / Error states, unit tests, no hardcoded secrets).
+
+WHAT VITARA IS
+VITARA generates a daily plan (meals, workouts, hydration, glucose walks, wind-down) calibrated to the user's cultural food background, location, weather, chronotype and, optionally, Ramadan fasting. Public repo (read it if you can): https://github.com/akbknight/vitara (site: https://akbknight.github.io/vitara/). The backend is Supabase: Postgres tables + one Edge Function. Everything below is copied from that repo, so use it exactly.
+
+BACKEND CONTRACT
+Secrets (AI Studio Secrets panel / BuildConfig, never committed): SUPABASE_URL, SUPABASE_ANON_KEY. Use supabase-kt (Auth + Postgrest + Functions) or plain Retrofit.
+Auth: email sign-up / sign-in with Supabase Auth. Send the user's access token as Bearer on every call (RLS depends on it; no service-role key in the app).
+
+Table public.profiles (one row per user, created in onboarding; id = auth user id). Required columns, all real user input, no invented defaults:
+- full_name text (1-200 chars)
+- city text
+- latitude double (-90..90), longitude double (-180..180) (from device location with permission, or a city search; never fake)
+- timezone text, IANA name (e.g. America/New_York)
+- cultural_heritages text[] 1-4 of: south_asian, west_african, middle_eastern, latin_american (label in UI as "Food traditions you cook / eat", not ethnicity)
+- dietary_pattern enum: lacto_vegetarian, vegan, eggetarian, halal, omnivore
+- metabolic_flags text[] optional; recognised: t2d_family_history, pcos (label: "optional context, not a diagnosis")
+- ramadan_mode boolean
+- wake_time, sleep_time (local clock "HH:mm", must differ; if sleep is earlier than wake it means next day; awake window must be 10-20 hours, validate in the form)
+- chronotype enum: early_bird, intermediate, night_owl, night_shift
+
+Edge Function: POST {SUPABASE_URL}/functions/v1/generate-daily-plan
+Body: {} for today, or { "plan_date": "YYYY-MM-DD" } (today or tomorrow only).
+Ramadan: { "ramadan": { "calculation_method": "<one of MuslimWorldLeague, Egyptian, Karachi, UmmAlQura, Dubai, MoonsightingCommittee, NorthAmerica, Kuwait, Qatar, Singapore, Tehran, Turkey>" } } OR exact local times { "ramadan": { "fajr_at": ISO, "iftar_at": ISO, "next_fajr_at": ISO }. Never pick a method silently; the user chooses it in settings.
+Response = the saved public.daily_plans row: id, user_id, plan_date, weather_summary_json (object, includes Open-Meteo attribution and schedule_metadata), is_indoor_override (bool), schedule_blocks_json (array of 1-40 blocks), adherence_score (null or 0-100).
+Each block: { id, kind, title, starts_at (UTC), ends_at (UTC), local_start, local_end (zoned ISO with offset), timezone, food_slot?, workout? { id, title, environment "indoor"|"outdoor", intensity, duration_mins, swap_pair_id } }.
+Errors: body { "error": { "code", "message" } }. 401 = bad auth (send to sign-in). 422 = profile or input needs fixing (codes include PROFILE_REQUIRED, RAMADAN_SLEEP_CONFLICT, INVALID_FASTING_WINDOW): show the message and a button to the exact settings field. 500 = server error: retry button.
+Plan history: select from public.daily_plans where user_id = me order by plan_date desc (RLS limits rows to the user).
+Foods and workouts are in public.cultural_foods and public.workouts (read-only for the user) if you need dish details.
+
+SCREENS
+1. Welcome + Sign in / Sign up.
+2. Onboarding (multi-step, can go back): name -> location (permission or city search; store lat/long + IANA timezone) -> food traditions (multi-select) -> dietary pattern -> wake/sleep time + chronotype -> optional metabolic context -> Ramadan toggle (if on, ask calculation method or "I'll enter my local timetable"). Upsert profiles row, then generate today's plan.
+3. Today (home): vertical timeline of blocks in the user's LOCAL time (always render local_start/local_end; never show a UTC time as local). Block cards: hydration, meals (with food_slot), workout (show indoor/outdoor chip; if is_indoor_override, show a calm banner "Moved indoors because of weather"), glucose walk, wind-down; Ramadan blocks (Suhoor with alarm flag, Iftar). Pull to refresh = call the function again. Show Open-Meteo attribution text from weather_summary_json at the bottom.
+4. Plan detail for a block: dish or workout details, times, why (for weather swaps show the reason).
+5. History: list of past plans by date with adherence score or "not measured yet".
+6. Settings: edit every profile field, Ramadan method / timetable, dark mode, sign out, clear cache, backend status (SUPABASE_URL set? function reachable?).
+
+DESIGN (from my frontend spec)
+Calm, premium, culturally neutral. Colors: primary forest green #1A5C3F (dark mode #2E7D56), primaryContainer #EAF2EC, background warm cream #F8F7F3 (dark #111110), surface white, text ink #111110, secondary #8C8C88, warning amber #E8A020, error #C0392B. Android: native system font for app text (Google Sans / Roboto); Cormorant Garamond only for big headings if you want. No food photos of any single cuisine, no thumbs-up icons, text labels next to icons, 48dp touch targets, TalkBack labels like "Breakfast, 7:45 AM to 8:15 AM", respect reduce-motion.
+
+RULES
+- Offline: cache the latest plan and history in Room; show the cached plan with an "offline, showing last saved plan" note.
+- If SUPABASE_URL / key are missing, show a clear setup screen explaining which secrets to add. Do not invent fake plans or fake API responses.
+- Health wording: meal portions are suggestions, not a calorie prescription; metabolic flags are context, not medical advice. Add a short disclaimer in Settings.
+- Keep unit tests: profile form validation (awake window 10-20h, wake != sleep, 1-4 food traditions), Ramadan input validation, time display uses local zone, error-code mapping.
+When done, list exactly which files changed and anything I still need to set (only the two Supabase secrets).
